@@ -1,0 +1,161 @@
+NÁVOD: AKO VYTVORIŤ EXE SÚBOR Z PROGRAMU (CSV → Excel konvertor)
+===============================================================
+
+Tento návod popisuje, čo bolo urobené a ako krok za krokom znova vytvoriť EXE súbor
+`Predaj_energie_Converter.exe` z programu `Main.py`.
+
+---------------------------------------------------------------
+1. INŠTALÁCIA PYTHONU
+---------------------------------------------------------------
+
+1. Otvor stránku:
+   https://www.python.org/downloads/
+
+2. Stiahni aktuálnu verziu Pythonu pre Windows.
+
+3. Pri inštalácii určite ZAŠKRTNI možnosť:
+   "Add Python to PATH"
+
+4. Po inštalácii over, že Python funguje:
+   - otvori CMD alebo PowerShell
+   - napíš príkaz:
+
+     py --version
+
+   - mal by sa zobraziť napr.:
+     Python 3.14.0
+
+---------------------------------------------------------------
+2. PRÍPRAVA PROJEKTU (JEDNORAZOVO)
+---------------------------------------------------------------
+
+1. Všetky súbory programu sú v priečinku, napr.:
+
+   C:\Programovanie\predaj energie\01_program_managment\Converter\V_01
+
+2. V tomto priečinku je hlavným programom súbor:
+
+   Main.py
+
+3. Pre tvorbu EXE bol vytvorený batch skript:
+
+   build_exe.bat
+
+   Tento skript:
+   - použije Python launcher `py`,
+   - nainštaluje alebo aktualizuje balíček PyInstaller,
+   - spustí PyInstaller nad súborom `Main.py`,
+   - vytvorí EXE súbor v priečinku `dist`.
+
+---------------------------------------------------------------
+3. ČO ROBÍ SKRIPT build_exe.bat
+---------------------------------------------------------------
+
+Skript `build_exe.bat` (zjednodušene):
+
+1) Vypíše hlavičku:
+   "Build EXE - CSV > Excel konvertor"
+
+2) Nastaví premennú:
+   PYTHON_CMD=py
+
+3) Overí, že príkaz `py` funguje:
+   - spustí `py --version`
+   - ak zlyhá, vypíše chybu a skončí
+
+4) Nainštaluje alebo aktualizuje PyInstaller:
+   py -m pip install --upgrade pyinstaller
+
+5) Spustí build EXE:
+   py -m PyInstaller --noconfirm --onefile --windowed --name Predaj_energie_Converter Main.py
+
+   - `--onefile`  → všetko sa zabalí do jedného .exe
+   - `--windowed` → EXE je GUI aplikácia (bez čierneho konzolového okna)
+   - `--name Predaj_energie_Converter` → názov výsledného .exe súboru
+
+6) Po úspešnom buildu vypíše informáciu, že EXE je vytvorené:
+   dist\Predaj_energie_Converter.exe
+
+---------------------------------------------------------------
+4. AKO ZNOVA VYTVORIŤ EXE – KROK ZA KROKOM
+---------------------------------------------------------------
+
+Tieto kroky použi vždy, keď zmeníš kód v `Main.py` a chceš nový EXE:
+
+1. Uisti sa, že máš nainštalovaný Python a funguje príkaz:
+
+   py --version
+
+2. Otvor Prieskumník a preklikaj sa do priečinka projektu, napr.:
+
+   C:\Programovanie\predaj energie\01_program_managment\Converter\V_01
+
+3. V paneli s adresou napíš:
+
+   cmd
+
+   alebo:
+
+   powershell
+
+   a potvrď Enter – otvorí sa príkazový riadok priamo v tomto priečinku.
+
+4. V príkazovom riadku spusti:
+
+   .\build_exe.bat
+
+5. Skript:
+   - skontroluje Python,
+   - skontroluje / nainštaluje PyInstaller,
+   - spustí build,
+   - vypíše priebeh (INFO: PyInstaller, build, atď.),
+   - na konci zobrazí:
+
+     HOTOVO!
+     Vytvoreny subor: dist\Predaj_energie_Converter.exe
+
+6. Po dokončení sa v priečinku:
+
+   C:\Programovanie\predaj energie\01_program_managment\Converter\V_01\dist
+
+   nachádza:
+
+   Predaj_energie_Converter.exe
+
+---------------------------------------------------------------
+5. AKO EXE POUŽÍVAŤ NA INOM POČÍTAČI
+---------------------------------------------------------------
+
+1. Zober súbor:
+
+   dist\Predaj_energie_Converter.exe
+
+2. Skopíruj ho na iný Windows počítač (napr. na Desktop alebo do ľubovoľného priečinka).
+
+3. Dvojklikom spusti:
+   - otvorí sa GUI okno programu (rovnaké ako pri spustení `Main.py` bez argumentov),
+   - NIE JE potrebný Python ani inštalácia balíčkov.
+
+4. Poznámka:
+   Niektoré antivírusy môžu nový EXE súbor prvýkrát skenovať a spomaliť prvé spustenie,
+   prípadne môže byť potrebné ho "povoliť".
+
+---------------------------------------------------------------
+6. ZHRNUTIE
+---------------------------------------------------------------
+
+- Program je v súbore `Main.py`.
+- Na tvorbu EXE používame skript `build_exe.bat`.
+- Skript používa Python launcher `py` a balíček `PyInstaller`.
+- Výsledný EXE súbor je:
+  `dist\Predaj_energie_Converter.exe`
+- EXE môžeš spúšťať na ľubovoľnom Windows počítači bez Pythonu.
+
+
+
+
+
+
+
+
+
